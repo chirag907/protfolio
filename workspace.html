@@ -6,30 +6,39 @@
 <title>Workspace – Chirag Lakhera</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e1013">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="workspace.css">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Manrope:wght@400..700&family=Pinyon+Script&display=block" rel="stylesheet">
+<link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="board.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <div id="auth"><form id="auth-form">
 <a class="wm" href="index.html">Chirag Lakhera</a><h1>Workspace</h1><p class="sub">Your contacts, files, links and notes. A spare phone, on any device.</p>
+<input id="name-in" placeholder="Your name (optional)" autocomplete="name" hidden>
 <input id="email" type="email" placeholder="Email" required autocomplete="username">
 <input id="pass" type="password" placeholder="Password (10+ characters)" required minlength="10" autocomplete="current-password">
 <button class="pri" id="auth-btn" type="submit">Sign in</button>
 <button class="lnk" id="swap" type="button">Create an account</button>
 <button class="lnk" id="reset" type="button">Forgot password</button>
+<p class="sub small" id="auth-note" hidden>The site owner can see your name and email, and keeps backups of the site data, including what you store and upload here. Your password is never visible to anyone, including the owner.</p>
 <p id="auth-msg" role="status"></p></form></div>
 
 <div id="app" hidden>
-<nav class="nav" aria-label="Sections"><a class="wm logo" href="index.html">Chirag Lakhera</a>
-<button data-s="emergency" class="on">Emergency</button><button data-s="contacts">Contacts</button><button data-s="files">Files</button><button data-s="links">Links</button><button data-s="notes">Notes</button><button data-s="portfolio" id="nav-pf" hidden>Portfolio</button>
-<button id="out" class="out">Sign out</button></nav>
+<nav class="nav" aria-label="Sections"><a class="wm logo" href="index.html" id="logo">Chirag Lakhera</a>
+<button data-s="home" class="on">Workspace</button><button data-s="contacts">Contacts</button><button data-s="files">Files</button><button data-s="links">Links</button><button data-s="notes">Notes</button><button data-s="tasks">Tasks</button><button data-s="logs">Logs</button><button data-s="money">Money</button><button data-s="board">Board</button><button data-s="bin">Bin</button><button data-s="settings">Settings</button><button data-s="about">About</button>
+<button data-s="portfolio" class="adm" hidden>Portfolio</button><button data-s="pinboard" class="adm" hidden>Public pinboard</button><button data-s="pages" class="adm" hidden>Pages</button><button data-s="texts" class="adm" hidden>Site content</button><button data-s="look" class="adm" hidden>Look &amp; sound</button><button data-s="backup" class="adm" hidden>Backup</button><button data-s="users" class="adm" hidden>Users</button>
+<button class="snd" type="button" aria-pressed="false">Sound off</button><button id="out" class="out">Sign out</button></nav>
 <main>
-<section data-s="emergency"><h2>In case of emergency</h2><div id="em-c" class="cards"></div><h3>Pinned notes</h3><div id="em-n" class="cards"></div></section>
+<p class="hello"><span>Workspace for</span><b id="who">Chirag Lakhera</b></p>
+
+<section data-s="home"><h2>Workspace</h2>
+<h3>Emergency contacts</h3><div id="h-c" class="cards"></div>
+<h3>Pinned notes</h3><div id="h-n" class="cards"></div>
+<h3>Pinned files</h3><div id="h-f" class="grid"></div></section>
 
 <section data-s="contacts" hidden><h2>Contacts</h2>
-<form data-t="contacts" class="form"><input name="name" placeholder="Name" required><input name="phone" type="tel" placeholder="Phone"><input name="email" type="email" placeholder="Email"><input name="note" placeholder="Note (relation, address…)"><label class="chk"><input type="checkbox" name="starred"> Emergency</label><button class="pri" type="submit">Add contact</button></form>
+<form id="f-contacts" data-t="contacts" class="form"><input type="hidden" name="id"><input name="name" placeholder="Name" required><input name="phone" type="tel" placeholder="Phone"><input name="email" type="email" placeholder="Email"><input name="note" placeholder="Note (relation, address…)"><label class="chk"><input type="checkbox" name="starred"> Emergency contact</label><button class="pri" type="submit">Save contact</button><button class="lnk" type="button" data-clear>Clear</button></form>
 <input id="q" class="search" placeholder="Search contacts"><ul id="contacts" class="list"></ul></section>
 
 <section data-s="files" hidden><h2>Files</h2>
@@ -37,24 +46,108 @@
 <div id="files" class="grid"></div></section>
 
 <section data-s="links" hidden><h2>Links</h2>
-<form data-t="links" class="form"><input name="title" placeholder="Title" required><input name="url" type="url" placeholder="https://…" required><button class="pri" type="submit">Add link</button></form>
+<form id="f-links" data-t="links" class="form"><input type="hidden" name="id"><input name="title" placeholder="Title" required><input name="url" type="url" placeholder="https://…" required><button class="pri" type="submit">Save link</button><button class="lnk" type="button" data-clear>Clear</button></form>
 <ul id="links" class="list"></ul></section>
 
 <section data-s="notes" hidden><h2>Notes</h2>
-<form data-t="notes" class="form"><input name="title" placeholder="Title" required><textarea name="body" rows="4" placeholder="Write anything…"></textarea><label class="chk"><input type="checkbox" name="pinned"> Pin to Emergency</label><button class="pri" type="submit">Save note</button></form>
+<form id="f-notes" data-t="notes" class="form"><input type="hidden" name="id"><input name="title" placeholder="Title" required><textarea name="body" rows="4" placeholder="Write anything…"></textarea><label class="chk"><input type="checkbox" name="pinned"> Pin to Workspace</label><button class="pri" type="submit">Save note</button><button class="lnk" type="button" data-clear>Clear</button></form>
 <div id="notes" class="cards"></div></section>
+
+<section data-s="bin" hidden><h2>Bin</h2><p class="empty">Deleted items wait here. Restore them, or delete them forever.</p><button class="sm" id="empty">Empty bin</button><div id="bin" class="binlist"></div></section>
+
+<section data-s="settings" hidden><h2>Settings</h2>
+<form id="nm-form" class="form"><input name="name" placeholder="Your name (leave empty for the default)" maxlength="40"><button class="pri" type="submit">Save name</button></form>
+<p class="empty">Your name appears at the top of this workspace as “Workspace for …”. It changes nothing else on the site.</p></section>
+
 <section data-s="portfolio" hidden><h2>Portfolio</h2>
 <p class="empty">Everything here appears on your public portfolio page. Only your account can change it.</p>
 <h3>Profile</h3>
 <form id="pf-profile" class="form"><input name="title" placeholder="Headline (e.g. Developer. I build things.)"><textarea name="summary" rows="4" placeholder="A short bio"></textarea><button class="pri" type="submit">Save profile</button></form>
 <h3>Projects</h3>
-<form id="pf-form" class="form"><input type="hidden" name="id"><input name="title" placeholder="Project title" required><input name="url" type="url" placeholder="Link (optional)"><input name="tags" placeholder="Tags, comma separated"><input name="sort_order" type="number" placeholder="Order (1 shows first)"><textarea name="summary" rows="3" placeholder="Short description"></textarea><label class="fl">Cover image <input type="file" name="img" accept="image/*"></label><label class="chk"><input type="checkbox" name="published" checked> Published</label><button class="pri" type="submit">Save project</button><button class="lnk" type="button" id="pf-clear">Clear form</button></form>
+<form id="pf-form" class="form"><input type="hidden" name="id"><input name="title" placeholder="Project title" required><input name="url" type="url" placeholder="Link (optional, shown as a button)"><input name="tags" placeholder="Tags, comma separated"><input name="sort_order" type="number" placeholder="Order (1 shows first)"><textarea name="summary" rows="3" placeholder="Short description"></textarea><label class="fl">Cover image <input type="file" name="img" accept="image/*"></label><label class="chk"><input type="checkbox" name="published" checked> Published</label><button class="pri" type="submit">Save project</button><button class="lnk" type="button" id="pf-clear">Clear form</button></form>
 <div id="pf-list" class="cards"></div></section>
-<p class="mark" aria-hidden="true">Chirag Lakhera</p></main></div>
 
-<div id="viewer" hidden><div class="vbox"><div id="vbody" class="vbody"></div><div class="vbar"><b id="vname"></b><span id="vacts"></span></div></div></div>
+<section data-s="pinboard" hidden><h2>Public pinboard</h2>
+<p class="empty">This edits the public Pinboard page. Drag by the top bar, resize from the corner, scroll to pan, Ctrl+scroll to zoom. You can also open a note, link or file and press Pin to public board.</p>
+<div id="pb-root"></div></section>
+
+<section data-s="money" hidden><h2>Money</h2>
+<div id="fn-sum" class="fn-sum"></div>
+<div id="fn-home"><p class="empty">Split bills and track who owes whom, like Splitwise. Make a group (a trip, a flat, or just one friend), add expenses, and invite other people on this workspace with a code. Green means you are owed money, red means you owe.</p>
+<div class="tk-bar"><button class="sm" id="fn-new" type="button">New group</button><button class="sm" id="fn-join" type="button">Join with a code</button></div>
+<div id="fn-groups" class="cards"></div></div>
+<div id="fn-group" hidden></div><datalist id="fn-cats"></datalist></section>
+
+<section data-s="about" hidden><h2>About this workspace</h2>
+<p class="empty">Your workspace is a private place for everything you want to keep, on any device. Install it like an app from your browser menu (Add to Home Screen). What you store is only visible to you, except Money groups, which you share on purpose with the people you invite. The site owner can see names and emails and keeps backups of site data, including what you store and upload. Your password is never visible to anyone.</p>
+<h3>Workspace</h3><p>The home screen. It shows your emergency contacts with one-tap Call buttons, your pinned notes and your pinned files, so the most important things are always first.</p>
+<h3>Contacts</h3><p>Save people with phone, email and a note. Tick Emergency contact to show them on Workspace. Call, text, search, edit, or move a contact to the Bin.</p>
+<h3>Files</h3><p>Upload photos, videos, documents and more by tapping or dragging them in. Tiles show previews only; open one to see its name and details, pin it to Workspace, download it, send it to your Board or move it to the Bin.</p>
+<h3>Links and Notes</h3><p>Links keeps web addresses with a title. Notes holds longer text you can edit any time and pin to Workspace. Both can be sent to your Board.</p>
+<h3>Tasks</h3><p>A to-do list with tags, start and due dates, and three styles. List groups tasks into Overdue, Today, Upcoming, No date and Done. Board is a canvas where tasks are cards and rectangle, rounded or oval areas group them; moving an area moves its tasks. Timeline shows tasks in date order with a Today marker. Click a tag to filter.</p>
+<h3>Logs</h3><p>Make named logs (a diary, a project, health) and add dated entries. Search, edit, download a log as text, or Bin it.</p>
+<h3>Money</h3><p>Groups for sharing costs. Add expenses and split them equally, by exact amounts, by percentages or by shares. Balances are green when you are owed and red when you owe. Suggested payments settle everyone up in the fewest steps, and Record payment logs a payment. Use They owe me or I owe them for a quick debt with one person. Invite other workspace users with the group's code, or add people who are not on the site by name. Export a group as a spreadsheet file.</p>
+<h3>Board</h3><p>Your private pinboard: pin notes, links, files, images, videos and YouTube links anywhere. Drag by the top bar, resize from the corner, scroll to move around and Ctrl + scroll to zoom.</p>
+<h3>Bin</h3><p>Deleted contacts, links, notes, tasks, logs and files wait here. Restore them or delete them forever.</p>
+<h3>Settings and sound</h3><p>Settings lets you set the name shown at the top of your workspace. The Music button only mutes the ambient music; click sounds always stay on. Sign out clears your session on this device.</p>
+<div class="adm" hidden><h3>Owner tools</h3>
+<p><b>Portfolio</b> edits your headline, bio and projects. <b>Public pinboard</b> edits the public canvas. <b>Pages</b> adds new pages to the site menu. <b>Site content</b> edits homepage text, the four showcase cards, email and social links. <b>Look &amp; sound</b> sets the accent and background colours, smoky background option, site music and Spotify link. <b>Backup</b> creates and restores an encrypted backup of every account's data and files. <b>Users</b> lists accounts and can send password reset emails.</p></div></section>
+
+<section data-s="logs" hidden><h2>Logs</h2>
+<p class="empty">Make a log for anything you want a dated record of: a daily diary, a project, health, travel. Every entry is saved with its date and time, which you can change.</p>
+<div id="lg-tabs" class="presets"></div>
+<form id="lg-new" class="form"><input name="name" placeholder="New log name (e.g. Daily log)" required maxlength="60"><label class="fl">Colour <input type="color" name="color" value="#8fb1ff"></label><button class="pri" type="submit">Create log</button></form>
+<form id="lg-form" class="form" hidden><input type="hidden" name="id"><input name="title" placeholder="Title (optional)"><label class="fl">When <input type="datetime-local" name="entry_at"></label><textarea name="body" rows="4" placeholder="Write your log note… (Ctrl+Enter saves)" required></textarea><button class="pri" type="submit">Save entry</button><button class="lnk" type="button" id="lg-clear">Clear</button></form>
+<div class="tk-bar"><input id="lg-q" class="search" placeholder="Search entries"><button class="sm" id="lg-dl" type="button" hidden>Download as text</button><button class="sm" id="lg-ren" type="button" hidden>Rename log</button><button class="sm" id="lg-del" type="button" hidden>Bin this log</button></div>
+<div id="lg-list"></div></section>
+
+<section data-s="tasks" hidden><h2>Tasks</h2>
+<div class="tk-bar"><div class="seg" id="tk-views" role="tablist" aria-label="Task style"><button type="button" data-v="list">List</button><button type="button" data-v="board">Board</button><button type="button" data-v="time">Timeline</button></div><label class="chk"><input type="checkbox" id="tk-hide"> Hide completed</label></div>
+<div id="tk-tags" class="presets"></div>
+<form id="tk-form" class="form"><input type="hidden" name="id"><input name="title" placeholder="New task" required><input name="tags" list="tk-taglist" placeholder="Tags, comma separated (work, home…)"><label class="fl">Start <input type="date" name="start_date"></label><label class="fl">Due <input type="date" name="due_date"></label><textarea name="notes" rows="2" placeholder="Notes"></textarea><button class="pri" type="submit">Save task</button><button class="lnk" type="button" id="tk-clear">Clear</button></form>
+<datalist id="tk-taglist"></datalist>
+<form id="sh-form" class="form" hidden><select name="shape"><option value="rect">Rectangle area</option><option value="round">Rounded area</option><option value="ellipse">Oval area</option></select><input name="label" placeholder="Area name, e.g. This week"><label class="fl">Colour <input type="color" name="color" value="#8fb1ff"></label><button class="pri" type="submit">Add area</button></form>
+<div id="tk-body"></div></section>
+
+<section data-s="board" hidden><h2>Board</h2>
+<p class="empty">Your private board. Only you can see it on the site (the owner keeps backups of all site data and files). Pin notes, links, files, images, videos and YouTube links anywhere and arrange them. Drag by the top bar, resize from the corner.</p>
+<div id="mb-root"></div></section>
+
+<section data-s="look" hidden><h2>Look &amp; sound</h2>
+<h3>Colours</h3>
+<form id="th-form" class="form"><label class="fl">Accent colour <input type="color" name="accent" value="#8fb1ff"></label><label class="fl">Background colour <input type="color" name="bg" value="#0e1013"></label><label class="fl">Smoky background <select name="smoke"><option value="tunnel">Only in the tunnel</option><option value="all">Everywhere</option><option value="off">Off</option></select></label><button class="pri" type="submit">Save colours</button><button class="lnk" type="button" id="th-reset">Reset to default</button></form>
+<div id="th-pre" class="presets"></div>
+<p class="empty">Changes preview instantly. Press Save to keep them for every visitor. Pick a dark background so the text stays readable.</p>
+<h3>Site music</h3>
+<p id="mu-now" class="empty"></p>
+<form id="mu-form" class="form"><label class="fl">Upload music (mp3, wav or ogg, up to 20 MB) <input type="file" name="f" accept="audio/*" required></label><button class="pri" type="submit">Upload and use</button><button class="lnk" type="button" id="mu-reset">Use the default music</button></form>
+<h3>Spotify</h3>
+<form id="sp-form" class="form"><input name="url" type="url" placeholder="Spotify playlist, album, track or podcast link" required><button class="pri" type="submit">Save Spotify link</button><button class="lnk" type="button" id="sp-off">Remove Spotify</button></form>
+<p class="empty">With a Spotify link set, the small vinyl disk at the top of your site plays it and keeps playing as visitors move between pages. Visitors signed in to Spotify in their browser hear full songs; everyone else hears 30-second previews. The Music button then stays quiet so the two never overlap.</p>
+<p class="empty">The vinyl disk spins while music plays. Without Spotify it plays your site music. Sound effects always stay on.</p></section>
+
+<section data-s="texts" hidden><h2>Site content</h2><p class="empty">Edit the words on your homepage, including the four showcase slots above the portfolio link. Clear a box to go back to the original text.</p><form id="tx-form" class="tx"></form></section>
+
+<section data-s="pages" hidden><h2>Pages</h2>
+<p class="empty">Add extra pages to your site. Each opens at <b>yoursite/#/p/web-address</b> and can appear in the menu. Write plain text: a blank line starts a new paragraph. Other lines you can use: <b># Heading</b>, <b>![description](image-link)</b>, <b>[words](link)</b>, <b>button: Label | link</b>, <b>youtube: video-link</b>.</p>
+<form id="pg-form" class="form"><input type="hidden" name="id"><input name="title" placeholder="Page title" required><input name="slug" placeholder="Web address, e.g. about-me (optional)"><input name="sort_order" type="number" placeholder="Menu order"><textarea name="body" rows="10" placeholder="Page content"></textarea><label class="fl">Add an image to the page <input type="file" id="pg-img" accept="image/*"></label><label class="chk"><input type="checkbox" name="published" checked> Published</label><label class="chk"><input type="checkbox" name="show_in_nav"> Show in the menu</label><button class="pri" type="submit">Save page</button><button class="lnk" type="button" id="pg-clear">Clear</button></form>
+<div id="pg-list" class="cards"></div></section>
+
+<section data-s="backup" hidden><h2>Backup &amp; restore</h2>
+<p class="empty">A backup is one encrypted file (.bak) with the data of every account (contacts, notes, links, pins, boards), your portfolio, pinboard, site text and pages, and, if you tick the box, every uploaded file: each person's files and bin, pinboard media, portfolio images and site music. The file is locked with a passphrase you choose; without it nobody can open it. Free Supabase projects have no automatic backups, so make one regularly and keep the file and passphrase somewhere safe. Large collections of files take a while and use browser memory, so keep this tab open until it finishes.</p>
+<form id="bk-form" class="form"><input name="pass" type="password" minlength="8" placeholder="Passphrase to protect the backup (8+ characters)" required autocomplete="new-password"><label class="chk"><input type="checkbox" name="inclfiles" checked> Include uploaded files</label><button class="pri" type="submit">Create backup</button></form>
+<p id="bk-msg" class="empty"></p>
+<h3>Restore</h3>
+<p class="empty">Restoring merges a backup into what is there now: items with the same ID are overwritten and nothing is deleted. Accounts are matched by email, so each person must sign up again with the same email first; their data and files are then put back under their new account. Passwords are never part of a backup.</p>
+<form id="rs-form" class="form"><label class="fl">Backup file <input type="file" name="f" accept=".bak,.json,application/octet-stream,application/json" required></label><input name="pass" type="password" placeholder="Passphrase used for this backup" required autocomplete="off"><button class="pri" type="submit">Restore backup</button></form>
+<p id="rs-msg" class="empty"></p></section>
+
+<section data-s="users" hidden><h2>Users</h2><p class="empty">People who created an account. You can see names, emails and dates. Passwords are never stored or visible to anyone, so none are shown here. If someone is locked out, send them a reset email.</p><ul id="us-list" class="list"></ul></section>
+<footer class="gf"><span class="mark" aria-hidden="true">Chirag Lakhera</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="pinboard.html">Pinboard</a></nav><span class="cp">© <span id="year">2026</span> Chirag Lakhera</span></footer></main></div>
+
+<div id="viewer" hidden><div class="vbox"><div id="vbody" class="vbody"></div><div class="vbar"><div><b id="vname"></b><small id="vmeta"></small></div><span id="vacts"></span></div></div></div>
+
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script defer src="config.js"></script>
-<script defer src="workspace.js"></script>
+<script defer src="config.js"></script><script defer src="texts.js"></script><script defer src="audio.js"></script><script defer src="board.js"></script><script defer src="workspace.js"></script><script defer src="finance.js"></script>
 </body>
 </html>
